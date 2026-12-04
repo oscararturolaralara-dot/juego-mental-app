@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Entrenamiento Cerebral — Reto Cognitivo Móvil</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #eadcf8;
+      --tertiary: #0096cc;
+      --on-tertiary: #2e1a28;
+      --tertiary-container: #d8f2fc;
+      --tangerine: #d96a00;
+      --on-tangerine: #2e1a28;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fde8e8;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Semantic */
+      --positive: #15803d;
+      --on-positive: #ffffff;
+      --positive-container: #dcfce7;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --focus: #c2207f;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.32);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.32);
+      --shadow-tangerine: 0 4px 16px rgb(217 106 0 / 0.22);
+      --shadow-positive: 0 4px 16px rgb(21 128 61 / 0.2);
+      --pop-scale: scale(1.03);
+      --press-scale: scale(0.97);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Type scale (Focused Tool + Sticker body floor) */
+      --display-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Ad overlay backdrop */
+      --backdrop-scrim: rgb(46 26 40 / 0.72);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-tap-highlight-color: transparent;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .label-text {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+    }
+
+    .lede {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    /* Header & Top Controls */
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons & Pills */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      font-weight: 700;
+      font-size: var(--body-size);
+      line-height: 1.2;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+      user-select: none;
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: var(--press-scale); }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-boost {
+      background-color: var(--tertiary);
+      color: var(--on-tertiary);
+      box-shadow: var(--shadow-sky);
+    }
+    .btn-boost:hover:not(:disabled) { box-shadow: var(--shadow-sky-deep); }
+
+    .btn-soft {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-soft[aria-pressed="true"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .btn-quiet {
+      background-color: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+
+    .btn-danger-soft {
+      background-color: var(--error-container);
+      color: var(--error);
+      box-shadow: none;
+    }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .badge-grape {
+      background-color: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .badge-positive {
+      background-color: var(--positive-container);
+      color: var(--positive);
+    }
+    .badge-warning {
+      background-color: var(--warning-container);
+      color: var(--warning);
+    }
+    .badge-sky {
+      background-color: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+
+    /* KPI Summary Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .kpi-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .kpi-value-accent {
+      color: var(--primary);
+    }
+    .kpi-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* Segmented Game Switcher */
+    .mode-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      background-color: var(--surface-container-high);
+      padding: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+    .mode-tab {
+      flex: 1 1 180px;
+      min-height: 48px;
+      border-radius: var(--rounded-full);
+      border: none;
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: var(--body-size);
+      padding: var(--space-sm) var(--space-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .mode-tab:hover {
+      color: var(--on-surface);
+      transform: var(--pop-scale);
+    }
+    .mode-tab[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Main Arena Container */
+    .arena-wrapper {
+      container-type: inline-size;
+    }
+    .game-panel {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .game-panel.hidden {
+      display: none;
+    }
+
+    .game-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .game-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .stat-pill {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Progress Bar (Lollipop style) */
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      position: relative;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+      width: 100%;
+    }
+    .progress-fill.frozen {
+      background-color: var(--secondary);
+    }
+    .progress-fill.urgent {
+      background-color: var(--primary);
+    }
+
+    /* Game 1: Color Sequence Pads */
+    .sequence-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .pad-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .color-pad {
+      aspect-ratio: 1 / 1;
+      min-height: 112px;
+      border-radius: var(--rounded-lg);
+      border: 4px solid var(--surface-container-low);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      transition: transform var(--dur-micro) var(--ease-bounce),
+                  filter var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+      user-select: none;
+      position: relative;
+    }
+    .color-pad:active:not(:disabled),
+    .color-pad.lit {
+      transform: scale(0.95);
+    }
+    .color-pad.lit {
+      transform: scale(1.06);
+      filter: brightness(1.18);
+    }
+    .color-pad:disabled {
+      cursor: default;
+    }
+    .pad-pink {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .pad-pink.lit { box-shadow: var(--shadow-pink-deep); }
+    .pad-grape {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .pad-grape.lit { box-shadow: var(--shadow-grape-deep); }
+    .pad-sky {
+      background-color: var(--tertiary);
+      color: var(--on-tertiary);
+      box-shadow: var(--shadow-sky);
+    }
+    .pad-sky.lit { box-shadow: var(--shadow-sky-deep); }
+    .pad-tangerine {
+      background-color: var(--data-4);
+      color: var(--on-tangerine);
+      box-shadow: var(--shadow-tangerine);
+    }
+    .pad-symbol {
+      font-size: 1.75rem;
+      line-height: 1;
+      display: none;
+    }
+    body.colorblind-on .pad-symbol {
+      display: inline-block;
+    }
+
+    .status-box {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .sequence-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      min-height: 20px;
+    }
+    .seq-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: var(--rounded-full);
+      background-color: var(--outline-variant);
+      transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .seq-dot.done {
+      background-color: var(--positive);
+      transform: scale(1.15);
+    }
+    .seq-dot.current {
+      background-color: var(--primary);
+      transform: scale(1.2);
+    }
+
+    /* Game 2: Rapid Math & Logic */
+    .math-stage {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .prompt-card {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .math-expression {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(2rem, 1.5rem + 2.5vw, 3.25rem);
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .option-btn {
+      min-height: 64px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-micro) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .option-btn:active:not(:disabled) {
+      transform: var(--press-scale);
+    }
+    .option-btn.correct {
+      background-color: var(--positive);
+      color: var(--on-positive);
+      border-color: var(--positive);
+    }
+    .option-btn.wrong {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Game 3: Memory Pairs */
+    .memory-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .difficulty-pills {
+      display: inline-flex;
+      gap: var(--space-xs);
+      background-color: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+    }
+    .diff-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: none;
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .diff-pill[aria-pressed="true"] {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      max-width: 560px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .mem-card {
+      aspect-ratio: 1 / 1;
+      min-height: 68px;
+      border-radius: var(--rounded);
+      border: none;
+      cursor: pointer;
+      position: relative;
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+      user-select: none;
+    }
+    .mem-card:hover:not(:disabled) {
+      transform: var(--lift);
+    }
+    .mem-card.revealed {
+      background-color: var(--surface-container);
+      color: var(--primary);
+      box-shadow: var(--shadow-pink);
+      transform: scale(1.02);
+    }
+    .mem-card.matched {
+      background-color: var(--positive-container);
+      color: var(--positive);
+      box-shadow: var(--shadow-positive);
+      cursor: default;
+    }
+    .mem-card.peeked {
+      background-color: var(--tertiary-container);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-sky);
+    }
+    .mem-card-back-mark {
+      opacity: 0.9;
+    }
+    .mem-card-front {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .mem-card.revealed .mem-card-back-mark,
+    .mem-card.matched .mem-card-back-mark,
+    .mem-card.peeked .mem-card-back-mark {
+      display: none;
+    }
+    .mem-card.revealed .mem-card-front,
+    .mem-card.matched .mem-card-front,
+    .mem-card.peeked .mem-card-front {
+      display: flex;
+    }
+
+    /* Rewarded Ad Action Bar */
+    .reward-bar {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .reward-info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .reward-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Banner Feedback (revive / game over / win) */
+    .inline-banner {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border: 2px solid var(--primary-container);
+    }
+    .inline-banner.hidden {
+      display: none;
+    }
+    .inline-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Progress & Analytics Section */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .skill-bars {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .skill-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .skill-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-weight: 700;
+    }
+    .skill-fill-1 { background-color: var(--data-1); }
+    .skill-fill-2 { background-color: var(--data-2); }
+    .skill-fill-3 { background-color: var(--data-3); }
+
+    .achievements-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .ach-chip {
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .ach-chip.unlocked {
+      background-color: var(--positive-container);
+      color: var(--positive);
+    }
+
+    /* Rewarded Video Ad Simulator Overlay */
+    .ad-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: var(--backdrop-scrim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      z-index: 100;
+    }
+    .ad-overlay.hidden {
+      display: none;
+    }
+    .ad-modal {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      max-width: 460px;
+      width: 100%;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .ad-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .ad-viewport {
+      background-color: var(--on-surface);
+      color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .ad-visual-ring {
+      width: 84px;
+      height: 84px;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-pink-deep);
+      transition: transform var(--dur-long) var(--ease-bounce);
+    }
+    .ad-visual-ring.pulse {
+      transform: scale(1.1);
+    }
+    .ad-warning-msg {
+      color: var(--error);
+      font-size: var(--label-size);
+      font-weight: 700;
+      min-height: 1.2em;
+    }
+
+    /* Footer / Grounding Note */
+    .source-footer {
+      border-top: 2px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Container Queries for Arena */
+    @container (max-width: 680px) {
+      .sequence-layout {
+        grid-template-columns: 1fr;
+      }
+      .game-panel {
+        padding: var(--space-lg);
+      }
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm);
+        gap: var(--space-md);
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-sm);
+      }
+      .kpi-card {
+        padding: var(--space-md);
+      }
+      .insights-grid {
+        grid-template-columns: 1fr;
+      }
+      .game-panel {
+        padding: var(--space-md);
+        border-radius: var(--rounded);
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .memory-grid {
+        gap: var(--space-sm);
+      }
+      .pad-grid {
+        gap: var(--space-sm);
+      }
+      .color-pad {
+        min-height: 96px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div>
+        <h1 class="display">Entrenamiento <em>Cerebral</em></h1>
+        <p class="lede">
+          Gimnasio cognitivo táctil para Android con tres retos diarios —secuencia visual, cálculo rápido contra reloj y memoria de parejas— más potenciadores mediante anuncios de video recompensados.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-soft" id="btn-sound" aria-pressed="true" onclick="toggleSound()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span id="sound-label">Sonido: Activo</span>
+        </button>
+        <button type="button" class="btn btn-soft" id="btn-colorblind" aria-pressed="false" onclick="toggleColorblind()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <span id="cb-label">Símbolos: No</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- KPI Summary Strip -->
+    <section aria-label="Resumen de rendimiento cognitivo" class="kpi-grid">
+      <article class="kpi-card">
+        <span class="label-text">Puntos totales</span>
+        <span class="kpi-value kpi-value-accent" id="kpi-points">0</span>
+        <span class="kpi-sub" id="kpi-rank">Nivel: Explorador</span>
+      </article>
+      <article class="kpi-card">
+        <span class="label-text">Racha activa</span>
+        <span class="kpi-value" id="kpi-streak">0</span>
+        <span class="kpi-sub">Aciertos seguidos: <strong id="kpi-best-streak">0</strong> máx.</span>
+      </article>
+      <article class="kpi-card">
+        <span class="label-text">Videos vistos</span>
+        <span class="kpi-value" id="kpi-ads">0</span>
+        <span class="kpi-sub">Recompensas reclamadas</span>
+      </article>
+      <article class="kpi-card">
+        <span class="label-text">Partidas ganadas</span>
+        <span class="kpi-value" id="kpi-wins">0</span>
+        <span class="kpi-sub">Entre los 3 minijuegos</span>
+      </article>
+    </section>
+
+    <!-- Game Mode Navigation -->
+    <nav aria-label="Selector de minijuegos" class="mode-switcher" role="tablist">
+      <button type="button" role="tab" class="mode-tab" id="tab-seq" aria-selected="true" aria-controls="panel-seq" onclick="switchGame('seq')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="8" height="8" rx="2"></rect>
+          <rect x="13" y="3" width="8" height="8" rx="2"></rect>
+          <rect x="3" y="13" width="8" height="8" rx="2"></rect>
+          <rect x="13" y="13" width="8" height="8" rx="2"></rect>
+        </svg>
+        <span>1. Secuencia Visual</span>
+      </button>
+      <button type="button" role="tab" class="mode-tab" id="tab-math" aria-selected="false" aria-controls="panel-math" onclick="switchGame('math')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="13" r="8"></circle>
+          <path d="M12 9v4l2 2"></path>
+          <path d="M5 3 2 6"></path>
+          <path d="m22 6-3-3"></path>
+        </svg>
+        <span>2. Cálculo y Lógica</span>
+      </button>
+      <button type="button" role="tab" class="mode-tab" id="tab-mem" aria-selected="false" aria-controls="panel-mem" onclick="switchGame('mem')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="4" width="12" height="16" rx="2"></rect>
+          <path d="M8 2h10a2 2 0 0 1 2 2v14"></path>
+        </svg>
+        <span>3. Memoria de Parejas</span>
+      </button>
+    </nav>
+
+    <!-- Active Game Arena -->
+    <div class="arena-wrapper">
+      <!-- MINIJUEGO 1: SECUENCIA VISUAL -->
+      <section id="panel-seq" role="tabpanel" aria-labelledby="tab-seq" class="game-panel">
+        <div class="game-header">
+          <div>
+            <span class="badge">Memoria de trabajo y patrones</span>
+            <h2 style="margin-top: var(--space-sm);">Secuencia Visual de Colores</h2>
+          </div>
+          <div class="game-stats-row">
+            <span class="stat-pill">Nivel <strong id="seq-level">1</strong></span>
+            <span class="stat-pill">Récord <strong id="seq-best">0</strong></span>
+            <span class="stat-pill">Puntos <strong id="seq-score">0</strong></span>
+          </div>
+        </div>
+
+        <div class="sequence-layout">
+          <div class="pad-grid" role="group" aria-label="Tablero de colores">
+            <button type="button" class="color-pad pad-pink" id="pad-0" onclick="handlePadTap(0)" disabled aria-label="Color Rosa">
+              <span class="pad-symbol" aria-hidden="true">●</span>
+              <span>Rosa</span>
+            </button>
+            <button type="button" class="color-pad pad-grape" id="pad-1" onclick="handlePadTap(1)" disabled aria-label="Color Uva">
+              <span class="pad-symbol" aria-hidden="true">▲</span>
+              <span>Uva</span>
+            </button>
+            <button type="button" class="color-pad pad-sky" id="pad-2" onclick="handlePadTap(2)" disabled aria-label="Color Cielo">
+              <span class="pad-symbol" aria-hidden="true">◆</span>
+              <span>Cielo</span>
+            </button>
+            <button type="button" class="color-pad pad-tangerine" id="pad-3" onclick="handlePadTap(3)" disabled aria-label="Color Ámbar">
+              <span class="pad-symbol" aria-hidden="true">★</span>
+              <span>Ámbar</span>
+            </button>
+          </div>
+
+          <div class="status-box">
+            <div>
+              <span class="label-text">Estado del reto</span>
+              <h3 id="seq-status" style="margin-top: var(--space-xs);">Pulsa iniciar para memorizar la primera secuencia.</h3>
+            </div>
+            <div>
+              <span class="label-text">Progreso de pulsaciones</span>
+              <div class="sequence-dots" id="seq-dots" style="margin-top: var(--space-sm);"></div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-primary" id="btn-seq-start" onclick="startSequenceGame()">Iniciar Secuencia</button>
+              <button type="button" class="btn btn-boost" id="btn-seq-replay" onclick="requestAdReward('seq_replay')" disabled>
+                Ver Anuncio: Repetir Patrón
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inline Revive Banner for Sequence -->
+        <div class="inline-banner hidden" id="seq-fail-banner">
+          <div>
+            <h3>¡Secuencia incorrecta en el nivel <span id="seq-fail-lvl">1</span>!</h3>
+            <p class="lede" style="margin-top: var(--space-xs);">
+              Puedes reiniciar desde el nivel 1 o ver un video recompensado para revivir conservando tu nivel y tus puntos.
+            </p>
+          </div>
+          <div class="inline-banner-actions">
+            <button type="button" class="btn btn-primary" onclick="requestAdReward('seq_revive')">
+              Ver Anuncio: Revivir sin perder puntos
+            </button>
+            <button type="button" class="btn btn-soft" onclick="startSequenceGame()">Reiniciar desde Nivel 1</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MINIJUEGO 2: CÁLCULO RÁPIDO Y LÓGICA -->
+      <section id="panel-math" role="tabpanel" aria-labelledby="tab-math" class="game-panel hidden">
+        <div class="game-header">
+          <div>
+            <span class="badge badge-grape">Velocidad mental y razonamiento</span>
+            <h2 style="margin-top: var(--space-sm);">Cálculo Rápido y Desafío Lógico</h2>
+          </div>
+          <div class="game-stats-row">
+            <span class="stat-pill">Tiempo <strong id="math-timer">45s</strong></span>
+            <span class="stat-pill">Combo <strong id="math-combo">×1</strong></span>
+            <span class="stat-pill">Puntos <strong id="math-score">0</strong></span>
+            <span class="stat-pill">Récord <strong id="math-best">0</strong></span>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-label="Tiempo restante">
+          <div class="progress-fill" id="math-progress"></div>
+        </div>
+
+        <div class="math-stage">
+          <div class="prompt-card">
+            <span class="badge badge-sky" id="math-type-tag">Cálculo Rápido</span>
+            <div class="math-expression" id="math-question">¿Listo para el reto?</div>
+            <p class="lede" id="math-feedback" style="margin-top: 0; text-align: center;">
+              Resuelve operaciones y series lógicas antes de que termine el reloj de 45 segundos.
+            </p>
+          </div>
+
+          <div class="options-grid" id="math-options">
+            <button type="button" class="option-btn" onclick="answerMath(0)" disabled>—</button>
+            <button type="button" class="option-btn" onclick="answerMath(1)" disabled>—</button>
+            <button type="button" class="option-btn" onclick="answerMath(2)" disabled>—</button>
+            <button type="button" class="option-btn" onclick="answerMath(3)" disabled>—</button>
+          </div>
+        </div>
+
+        <div class="reward-bar">
+          <div class="reward-info">
+            <span class="label-text">Potenciadores contra reloj</span>
+            <strong id="math-boost-status">Congela el reloj 10 segundos o inicia una nueva ronda de 45s.</strong>
+          </div>
+          <div class="reward-actions">
+            <button type="button" class="btn btn-primary" id="btn-math-start" onclick="startMathGame()">Iniciar Reto (45s)</button>
+            <button type="button" class="btn btn-boost" id="btn-math-freeze" onclick="requestAdReward('math_freeze')" disabled>
+              Ver Anuncio: Congelar Tiempo (+10s)
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline End / Revive Banner for Math -->
+        <div class="inline-banner hidden" id="math-end-banner">
+          <div>
+            <h3>¡Tiempo agotado! Lograste <span id="math-final-score">0</span> puntos</h3>
+            <p class="lede" style="margin-top: var(--space-xs);">
+              Activa el video recompensado para revivir con +15 segundos extra sin perder tu combo ni tus puntos actuales.
+            </p>
+          </div>
+          <div class="inline-banner-actions">
+            <button type="button" class="btn btn-primary" onclick="requestAdReward('math_revive')">
+              Ver Anuncio: Revivir (+15s sin perder puntos)
+            </button>
+            <button type="button" class="btn btn-soft" onclick="startMathGame()">Nueva Partida</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MINIJUEGO 3: MEMORIA DE PAREJAS -->
+      <section id="panel-mem" role="tabpanel" aria-labelledby="tab-mem" class="game-panel hidden">
+        <div class="game-header">
+          <div>
+            <span class="badge badge-sky">Atención visual y retención espacial</span>
+            <h2 style="margin-top: var(--space-sm);">Memoria de Parejas</h2>
+          </div>
+          <div class="game-stats-row">
+            <span class="stat-pill">Parejas <strong id="mem-pairs">0 / 6</strong></span>
+            <span class="stat-pill">Movimientos <strong id="mem-moves">0</strong></span>
+            <span class="stat-pill">Tiempo <strong id="mem-timer">0s</strong></span>
+            <span class="stat-pill">Mejor <strong id="mem-best">—</strong></span>
+          </div>
+        </div>
+
+        <div class="memory-controls">
+          <div class="difficulty-pills" role="group" aria-label="Tamaño del tablero">
+            <button type="button" class="diff-pill" id="diff-6" aria-pressed="true" onclick="setMemorySize(6)">4×3 (6 parejas)</button>
+            <button type="button" class="diff-pill" id="diff-8" aria-pressed="false" onclick="setMemorySize(8)">4×4 (8 parejas)</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="initMemoryGame()">Nuevo Tablero</button>
+            <button type="button" class="btn btn-boost" id="btn-mem-reveal" onclick="requestAdReward('mem_reveal')">
+              Ver Anuncio: Revelar Cartas (3s)
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-mem-freeze" onclick="requestAdReward('mem_freeze')">
+              Congelar Reloj (12s)
+            </button>
+          </div>
+        </div>
+
+        <div class="memory-grid" id="mem-grid" aria-label="Tablero de cartas de memoria"></div>
+
+        <!-- Inline Win Banner for Memory -->
+        <div class="inline-banner hidden" id="mem-win-banner">
+          <div>
+            <h3>¡Tablero completado en <span id="mem-win-moves">0</span> movimientos!</h3>
+            <p class="lede" style="margin-top: var(--space-xs);">
+              Has sumado <strong id="mem-win-pts">0</strong> puntos cognitivos a tu perfil global.
+            </p>
+          </div>
+          <div class="inline-banner-actions">
+            <button type="button" class="btn btn-primary" onclick="initMemoryGame()">Jugar otro tablero</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Cognitive Progress & Rewarded Ad Control Center -->
+    <section class="insights-grid" aria-label="Perfil cognitivo y centro de logros">
+      <article class="card">
+        <span class="label-text">Evolución por dominio cognitivo</span>
+        <h2 style="margin-top: var(--space-xs);">Índice de Habilidades</h2>
+        <div class="skill-bars">
+          <div class="skill-row">
+            <div class="skill-row-head">
+              <span>Memoria y Secuencia Visual</span>
+              <span id="skill-seq-val">0 pts</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill skill-fill-1" id="skill-seq-bar" style="width: 6%;"></div>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-head">
+              <span>Cálculo Rápido y Lógica</span>
+              <span id="skill-math-val">0 pts</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill skill-fill-2" id="skill-math-bar" style="width: 6%;"></div>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-head">
+              <span>Atención Espacial y Parejas</span>
+              <span id="skill-mem-val">0 pts</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill skill-fill-3" id="skill-mem-bar" style="width: 6%;"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card card-sky" style="display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-md);">
+        <div>
+          <span class="label-text">Sistema de Recompensas y Logros</span>
+          <h2 style="margin-top: var(--space-xs);">Medallas Desbloqueadas</h2>
+          <div class="achievements-list" id="achievements-list">
+            <span class="ach-chip" id="ach-first">Primera Partida</span>
+            <span class="ach-chip" id="ach-seq5">Memoria Nivel 5</span>
+            <span class="ach-chip" id="ach-math150">Relámpago +150 pts</span>
+            <span class="ach-chip" id="ach-memwin">Ojo Clínico</span>
+            <span class="ach-chip" id="ach-ad">Estratega AdMob</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); padding-top: var(--space-sm); border-top: 1px solid var(--outline-variant);">
+          <button type="button" class="btn btn-quiet" id="btn-ad-speed" onclick="toggleAdDuration()">
+            Simulación Anuncio: <strong id="ad-dur-label">5s (Real)</strong>
+          </button>
+          <button type="button" class="btn btn-danger-soft" id="btn-reset-all" onclick="resetAllProgress(this)">
+            Reiniciar Progreso
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Grounding Source Footer -->
+    <footer class="source-footer">
+      <span>
+        Basado en mecánicas de entrenamiento cognitivo y monetización móvil descritas en Google Play (Brain Games, Smarter), Diario Clarín e iProfesional.
+      </span>
+      <span id="save-indicator">Progreso guardado automáticamente</span>
+    </footer>
+  </main>
+
+  <!-- Simulated Android Rewarded Video Ad Overlay -->
+  <div class="ad-overlay hidden" id="ad-overlay" role="dialog" aria-modal="true" aria-labelledby="ad-title">
+    <div class="ad-modal">
+      <div class="ad-top-bar">
+        <span class="badge badge-grape" id="ad-network-tag">Anuncio de Video Recompensado</span>
+        <button type="button" class="btn btn-quiet" id="btn-ad-close" onclick="attemptCloseAd()">Cerrar</button>
+      </div>
+
+      <div class="ad-viewport">
+        <div class="ad-visual-ring" id="ad-ring" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="6 3 20 12 6 21 6 3"></polygon>
+          </svg>
+        </div>
+        <div>
+          <h3 id="ad-title" style="color: var(--surface-container-low);">Simulando Anuncio Interactivo…</h3>
+          <p id="ad-reward-desc" style="margin: var(--space-xs) 0 0 0; color: var(--primary-container); font-weight: 700;">
+            Recompensa: Revivir sin perder puntos
+          </p>
+        </div>
+        <div class="progress-track" style="max-width: 300px;">
+          <div class="progress-fill" id="ad-progress-bar" style="width: 0%;"></div>
+        </div>
+        <span class="label-text" id="ad-countdown-text" style="color: var(--surface-container-low);">
+          Recompensa disponible en 5s
+        </span>
+      </div>
+
+      <div class="ad-warning-msg" id="ad-warning-msg" aria-live="polite"></div>
+
+      <div style="display: flex; justify-content: flex-end; gap: var(--space-sm);">
+        <button type="button" class="btn btn-soft hidden" id="btn-ad-abort" onclick="forceCloseAd()">Salir sin recompensa</button>
+        <button type="button" class="btn btn-primary" id="btn-ad-claim" onclick="claimAdReward()" disabled>
+          Esperando anuncio…
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. GLOBAL STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    let appState = {
+      totalPoints: 0,
+      currentStreak: 0,
+      bestStreak: 0,
+      adsWatched: 0,
+      gamesWon: 0,
+      seqBestLevel: 0,
+      seqPointsTotal: 0,
+      mathBestScore: 0,
+      mathPointsTotal: 0,
+      memBestMoves: null,
+      memPointsTotal: 0,
+      soundEnabled: true,
+      colorblindMode: false,
+      adDurationSec: 5,
+      achievements: {
+        first: false,
+        seq5: false,
+        math150: false,
+        memwin: false,
+        ad: false
+      }
+    };
+
+    let activeGame = 'seq';
+    let audioCtx = null;
+
+    // SVG icon catalog for Memory Match (no external assets)
+    const MEM_ICONS = [
+      { id: 'bolt', label: `Rayo`, svg: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>` },
+      { id: 'star', label: `Estrella`, svg: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>` },
+      { id: 'compass', label: `Brújula`, svg: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>` },
+      { id: 'gem', label: `Gema`, svg: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 13L2 9Z"></path><path d="M11 3 8 9l4 13 4-13-3-6"></path><path d="M2 9h20"></path></svg>` },
+      { id: 'flame', label: `Llama`, svg: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>` },
+      { id: 'target', label: `Diana`, svg: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>` },
+      { id: 'puzzle', label: `Ingenio`, svg: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"></path></svg>` },
+      { id: 'crown', label: `Corona`, svg: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"></path></svg>` }
+    ];
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              ...appState,
+              ...saved,
+              achievements: {
+                ...appState.achievements,
+                ...(saved.achievements || {})
+              }
+            };
+          }
+        }
+      } catch (err) {
+        // Ignore load errors safely
+      }
+      applyPreferencesUI();
+      updateDashboardUI();
+    }
+
+    async function savePersistedState() {
+      const indicator = document.getElementById('save-indicator');
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+          if (indicator) indicator.textContent = `Progreso guardado en la sesión`;
+        }
+      } catch (err) {
+        if (indicator) indicator.textContent = `Modo local activo`;
+      }
+    }
+
+    function playTone(freq, durationMs, type) {
+      if (!appState.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durationMs / 1000);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + durationMs / 1000);
+      } catch (e) {
+        // Audio is optional
+      }
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      applyPreferencesUI();
+      if (appState.soundEnabled) playTone(523.25, 120, 'sine');
+      savePersistedState();
+    }
+
+    function toggleColorblind() {
+      appState.colorblindMode = !appState.colorblindMode;
+      applyPreferencesUI();
+      savePersistedState();
+    }
+
+    function toggleAdDuration() {
+      appState.adDurationSec = appState.adDurationSec === 5 ? 2 : 5;
+      applyPreferencesUI();
+      savePersistedState();
+    }
+
+    function applyPreferencesUI() {
+      const btnSound = document.getElementById('btn-sound');
+      const soundLbl = document.getElementById('sound-label');
+      if (btnSound) btnSound.setAttribute('aria-pressed', String(appState.soundEnabled));
+      if (soundLbl) soundLbl.textContent = appState.soundEnabled ? `Sonido: Activo` : `Sonido: Silencio`;
+
+      const btnCb = document.getElementById('btn-colorblind');
+      const cbLbl = document.getElementById('cb-label');
+      if (btnCb) btnCb.setAttribute('aria-pressed', String(appState.colorblindMode));
+      if (cbLbl) cbLbl.textContent = appState.colorblindMode ? `Símbolos: Sí` : `Símbolos: No`;
+      document.body.classList.toggle('colorblind-on', Boolean(appState.colorblindMode));
+
+      const adDurLbl = document.getElementById('ad-dur-label');
+      if (adDurLbl) adDurLbl.textContent = appState.adDurationSec === 5 ? `5s (Real)` : `2s (Rápido)`;
+    }
+
+    function getRankLabel(pts) {
+      if (pts >= 1500) return `Nivel: Gran Maestro`;
+      if (pts >= 800) return `Nivel: Estratega`;
+      if (pts >= 350) return `Nivel: Mente Ágil`;
+      if (pts >= 100) return `Nivel: Aprendiz`;
+      return `Nivel: Explorador`;
+    }
+
+    function updateDashboardUI() {
+      const kpiPts = document.getElementById('kpi-points');
+      const kpiRank = document.getElementById('kpi-rank');
+      const kpiStreak = document.getElementById('kpi-streak');
+      const kpiBestStreak = document.getElementById('kpi-best-streak');
+      const kpiAds = document.getElementById('kpi-ads');
+      const kpiWins = document.getElementById('kpi-wins');
+
+      if (kpiPts) kpiPts.textContent = String(appState.totalPoints);
+      if (kpiRank) kpiRank.textContent = getRankLabel(appState.totalPoints);
+      if (kpiStreak) kpiStreak.textContent = String(appState.currentStreak);
+      if (kpiBestStreak) kpiBestStreak.textContent = String(appState.bestStreak);
+      if (kpiAds) kpiAds.textContent = String(appState.adsWatched);
+      if (kpiWins) kpiWins.textContent = String(appState.gamesWon);
+
+      const seqBestEl = document.getElementById('seq-best');
+      const mathBestEl = document.getElementById('math-best');
+      const memBestEl = document.getElementById('mem-best');
+      if (seqBestEl) seqBestEl.textContent = String(appState.seqBestLevel);
+      if (mathBestEl) mathBestEl.textContent = String(appState.mathBestScore);
+      if (memBestEl) memBestEl.textContent = appState.memBestMoves !== null ? `${appState.memBestMoves} mov.` : `—`;
+
+      // Skill progress bars
+      const maxDomain = Math.max(250, appState.seqPointsTotal, appState.mathPointsTotal, appState.memPointsTotal);
+      const setBar = (valId, barId, val) => {
+        const valEl = document.getElementById(valId);
+        const barEl = document.getElementById(barId);
+        if (valEl) valEl.textContent = `${val} pts`;
+        if (barEl) barEl.style.width = `${Math.max(6, Math.min(100, Math.round((val / maxDomain) * 100)))}%`;
+      };
+      setBar('skill-seq-val', 'skill-seq-bar', appState.seqPointsTotal);
+      setBar('skill-math-val', 'skill-math-bar', appState.mathPointsTotal);
+      setBar('skill-mem-val', 'skill-mem-bar', appState.memPointsTotal);
+
+      // Achievements
+      const checkAch = (id, unlocked) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('unlocked', Boolean(unlocked));
+      };
+      checkAch('ach-first', appState.achievements.first);
+      checkAch('ach-seq5', appState.achievements.seq5);
+      checkAch('ach-math150', appState.achievements.math150);
+      checkAch('ach-memwin', appState.achievements.memwin);
+      checkAch('ach-ad', appState.achievements.ad);
+    }
+
+    function addGlobalPoints(pts, domain) {
+      appState.totalPoints += pts;
+      appState.achievements.first = true;
+      if (domain === 'seq') appState.seqPointsTotal += pts;
+      if (domain === 'math') appState.mathPointsTotal += pts;
+      if (domain === 'mem') appState.memPointsTotal += pts;
+      updateDashboardUI();
+      savePersistedState();
+    }
+
+    function recordStreakHit(hit) {
+      if (hit) {
+        appState.currentStreak += 1;
+        if (appState.currentStreak > appState.bestStreak) {
+          appState.bestStreak = appState.currentStreak;
+        }
+      } else {
+        appState.currentStreak = 0;
+      }
+      updateDashboardUI();
+    }
+
+    function switchGame(mode) {
+      activeGame = mode;
+      const modes = ['seq', 'math', 'mem'];
+      modes.forEach((m) => {
+        const tab = document.getElementById(`tab-${m}`);
+        const panel = document.getElementById(`panel-${m}`);
+        const isSelected = m === mode;
+        if (tab) tab.setAttribute('aria-selected', String(isSelected));
+        if (panel) panel.classList.toggle('hidden', !isSelected);
+      });
+    }
+
+    function resetAllProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Pulsa otra vez para confirmar`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Reiniciar Progreso`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reiniciar Progreso`;
+      appState = {
+        ...appState,
+        totalPoints: 0,
+        currentStreak: 0,
+        bestStreak: 0,
+        adsWatched: 0,
+        gamesWon: 0,
+        seqBestLevel: 0,
+        seqPointsTotal: 0,
+        mathBestScore: 0,
+        mathPointsTotal: 0,
+        memBestMoves: null,
+        memPointsTotal: 0,
+        achievements: {
+          first: false,
+          seq5: false,
+          math150: false,
+          memwin: false,
+          ad: false
+        }
+      };
+      updateDashboardUI();
+      savePersistedState();
+    }
+
+    // =========================================================================
+    // 2. MINIJUEGO 1: SECUENCIA VISUAL
+    // =========================================================================
+    const PAD_FREQS = [329.63, 392.00, 493.88, 587.33];
+    let seqPattern = [];
+    let seqUserIndex = 0;
+    let seqLevel = 1;
+    let seqScore = 0;
+    let seqPlaying = false;
+    let seqAcceptingInput = false;
+    let seqTimeouts = [];
+
+    function clearSeqTimeouts() {
+      seqTimeouts.forEach((t) => clearTimeout(t));
+      seqTimeouts = [];
+    }
+
+    function setPadsDisabled(disabled) {
+      for (let i = 0; i < 4; i++) {
+        const pad = document.getElementById(`pad-${i}`);
+        if (pad) pad.disabled = disabled;
+      }
+    }
+
+    function renderSeqDots() {
+      const container = document.getElementById('seq-dots');
+      if (!container) return;
+      container.innerHTML = '';
+      seqPattern.forEach((_, idx) => {
+        const dot = document.createElement('span');
+        dot.className = 'seq-dot';
+        if (idx < seqUserIndex) dot.classList.add('done');
+        else if (idx === seqUserIndex && seqAcceptingInput) dot.classList.add('current');
+        container.appendChild(dot);
+      });
+    }
+
+    function updateSeqUI(statusText) {
+      const lvlEl = document.getElementById('seq-level');
+      const scoreEl = document.getElementById('seq-score');
+      const statusEl = document.getElementById('seq-status');
+      if (lvlEl) lvlEl.textContent = String(seqLevel);
+      if (scoreEl) scoreEl.textContent = String(seqScore);
+      if (statusEl && statusText) statusEl.textContent = statusText;
+      renderSeqDots();
+    }
+
+    function startSequenceGame() {
+      clearSeqTimeouts();
+      seqLevel = 1;
+      seqScore = 0;
+      seqPattern = [];
+      seqUserIndex = 0;
+      seqPlaying = true;
+      const failBanner = document.getElementById('seq-fail-banner');
+      if (failBanner) failBanner.classList.add('hidden');
+      const btnStart = document.getElementById('btn-seq-start');
+      if (btnStart) btnStart.textContent = `Reiniciar`;
+      nextSequenceRound(true);
+    }
+
+    function nextSequenceRound(addStep) {
+      if (addStep) {
+        const nextLen = seqPattern.length === 0 ? 3 : seqPattern.length + 1;
+        while (seqPattern.length < nextLen) {
+          seqPattern.push(Math.floor(Math.random() * 4));
+        }
+      }
+      seqUserIndex = 0;
+      seqAcceptingInput = false;
+      setPadsDisabled(true);
+      const replayBtn = document.getElementById('btn-seq-replay');
+      if (replayBtn) replayBtn.disabled = true;
+      updateSeqUI(`Observa con atención el patrón (${seqPattern.length} pasos)…`);
+      playSequencePattern();
+    }
+
+    function flashPad(idx, duration) {
+      const pad = document.getElementById(`pad-${idx}`);
+      if (!pad) return;
+      pad.classList.add('lit');
+      playTone(PAD_FREQS[idx], duration, 'triangle');
+      const t = setTimeout(() => {
+        pad.classList.remove('lit');
+      }, duration);
+      seqTimeouts.push(t);
+    }
+
+    function playSequencePattern() {
+      clearSeqTimeouts();
+      const speed = Math.max(260, 520 - seqLevel * 25);
+      const gap = Math.max(140, 240 - seqLevel * 10);
+      seqPattern.forEach((padIdx, step) => {
+        const t = setTimeout(() => {
+          flashPad(padIdx, speed);
+        }, 420 + step * (speed + gap));
+        seqTimeouts.push(t);
+      });
+      const finishTime = 450 + seqPattern.length * (speed + gap);
+      const endT = setTimeout(() => {
+        seqAcceptingInput = true;
+        setPadsDisabled(false);
+        const replayBtn = document.getElementById('btn-seq-replay');
+        if (replayBtn) replayBtn.disabled = false;
+        updateSeqUI(`¡Tu turno! Repite los ${seqPattern.length} colores en orden.`);
+      }, finishTime);
+      seqTimeouts.push(endT);
+    }
+
+    function handlePadTap(idx) {
+      if (!seqAcceptingInput || !seqPlaying) return;
+      flashPad(idx, 200);
+      if (idx === seqPattern[seqUserIndex]) {
+        seqUserIndex += 1;
+        recordStreakHit(true);
+        renderSeqDots();
+        if (seqUserIndex === seqPattern.length) {
+          seqAcceptingInput = false;
+          setPadsDisabled(true);
+          const earned = 20 + seqLevel * 10;
+          seqScore += earned;
+          if (seqLevel > appState.seqBestLevel) appState.seqBestLevel = seqLevel;
+          if (seqLevel >= 5) appState.achievements.seq5 = true;
+          appState.gamesWon += 1;
+          addGlobalPoints(earned, 'seq');
+          seqLevel += 1;
+          updateSeqUI(`¡Excelente! +${earned} pts. Preparando nivel ${seqLevel}…`);
+          const t = setTimeout(() => nextSequenceRound(true), 850);
+          seqTimeouts.push(t);
+        }
+      } else {
+        // Mistake! Offer Revive via Rewarded Ad
+        seqAcceptingInput = false;
+        seqPlaying = false;
+        setPadsDisabled(true);
+        const replayBtn = document.getElementById('btn-seq-replay');
+        if (replayBtn) replayBtn.disabled = true;
+        playTone(170, 320, 'sawtooth');
+        recordStreakHit(false);
+        savePersistedState();
+        const failLvl = document.getElementById('seq-fail-lvl');
+        if (failLvl) failLvl.textContent = String(seqLevel);
+        const failBanner = document.getElementById('seq-fail-banner');
+        if (failBanner) failBanner.classList.remove('hidden');
+        updateSeqUI(`Fallaste en el paso ${seqUserIndex + 1}. Usa un anuncio recompensado para revivir.`);
+      }
+    }
+
+    // =========================================================================
+    // 3. MINIJUEGO 2: CÁLCULO RÁPIDO Y LÓGICA CONTRA RELOJ
+    // =========================================================================
+    let mathTimeLeft = 45;
+    let mathMaxTime = 45;
+    let mathScore = 0;
+    let mathCombo = 1;
+    let mathRunning = false;
+    let mathPaused = false;
+    let mathFreezeLeft = 0;
+    let mathInterval = null;
+    let mathCurrentAnswer = null;
+    let mathCurrentOptions = [];
+
+    function updateMathUI() {
+      const timerEl = document.getElementById('math-timer');
+      const comboEl = document.getElementById('math-combo');
+      const scoreEl = document.getElementById('math-score');
+      const progEl = document.getElementById('math-progress');
+
+      if (timerEl) {
+        timerEl.textContent = mathFreezeLeft > 0 ? `${mathTimeLeft}s (Congelado)` : `${mathTimeLeft}s`;
+      }
+      if (comboEl) comboEl.textContent = `×${mathCombo}`;
+      if (scoreEl) scoreEl.textContent = String(mathScore);
+      if (progEl) {
+        const pct = Math.max(0, Math.min(100, (mathTimeLeft / mathMaxTime) * 100));
+        progEl.style.width = `${pct}%`;
+        progEl.classList.toggle('frozen', mathFreezeLeft > 0);
+        progEl.classList.toggle('urgent', mathFreezeLeft <= 0 && mathTimeLeft <= 10);
+      }
+    }
+
+    function generateMathProblem() {
+      const isLogic = Math.random() < 0.35;
+      let question = ``;
+      let answer = 0;
+      let tag = `Cálculo Rápido`;
+
+      if (!isLogic) {
+        const opType = Math.floor(Math.random() * 4);
+        if (opType === 0) {
+          const a = 12 + Math.floor(Math.random() * 45);
+          const b = 8 + Math.floor(Math.random() * 38);
+          answer = a + b;
+          question = `${a} + ${b} = ?`;
+        } else if (opType === 1) {
+          const b = 7 + Math.floor(Math.random() * 29);
+          const a = b + 11 + Math.floor(Math.random() * 42);
+          answer = a - b;
+          question = `${a} − ${b} = ?`;
+        } else if (opType === 2) {
+          const a = 3 + Math.floor(Math.random() * 11);
+          const b = 3 + Math.floor(Math.random() * 11);
+          answer = a * b;
+          question = `${a} × ${b} = ?`;
+        } else {
+          const b = 2 + Math.floor(Math.random() * 9);
+          const res = 3 + Math.floor(Math.random() * 12);
+          const a = b * res;
+          answer = res;
+          question = `${a} ÷ ${b} = ?`;
+        }
+      } else {
+        tag = `Desafío Lógico`;
+        const logicKind = Math.floor(Math.random() * 3);
+        if (logicKind === 0) {
+          // Arithmetic sequence
+          const start = 2 + Math.floor(Math.random() * 12);
+          const step = 3 + Math.floor(Math.random() * 8);
+          question = `${start}, ${start + step}, ${start + step * 2}, ?`;
+          answer = start + step * 3;
+        } else if (logicKind === 1) {
+          // Alternating double/add
+          const s = 2 + Math.floor(Math.random() * 5);
+          question = `${s}, ${s * 2}, ${s * 4}, ?`;
+          answer = s * 8;
+        } else {
+          // Solve for X
+          const x = 4 + Math.floor(Math.random() * 14);
+          const mult = 2 + Math.floor(Math.random() * 4);
+          const total = x * mult + 5;
+          question = `${mult} · X + 5 = ${total}`;
+          answer = x;
+        }
+      }
+
+      const opts = new Set([answer]);
+      while (opts.size < 4) {
+        const delta = (Math.floor(Math.random() * 9) + 1) * (Math.random() < 0.5 ? 1 : -1);
+        const cand = answer + delta;
+        if (cand >= 0 && cand !== answer) opts.add(cand);
+      }
+      mathCurrentAnswer = answer;
+      mathCurrentOptions = Array.from(opts).sort(() => Math.random() - 0.5);
+
+      const tagEl = document.getElementById('math-type-tag');
+      const qEl = document.getElementById('math-question');
+      if (tagEl) tagEl.textContent = tag;
+      if (qEl) qEl.textContent = question;
+
+      const optBtns = document.querySelectorAll('#math-options .option-btn');
+      optBtns.forEach((btn, idx) => {
+        btn.disabled = false;
+        btn.classList.remove('correct', 'wrong');
+        btn.textContent = String(mathCurrentOptions[idx]);
+      });
+    }
+
+    function startMathGame() {
+      if (mathInterval) clearInterval(mathInterval);
+      mathTimeLeft = 45;
+      mathMaxTime = 45;
+      mathScore = 0;
+      mathCombo = 1;
+      mathFreezeLeft = 0;
+      mathRunning = true;
+      mathPaused = false;
+
+      const banner = document.getElementById('math-end-banner');
+      if (banner) banner.classList.add('hidden');
+      const freezeBtn = document.getElementById('btn-math-freeze');
+      if (freezeBtn) freezeBtn.disabled = false;
+      const startBtn = document.getElementById('btn-math-start');
+      if (startBtn) startBtn.textContent = `Reiniciar Reto`;
+      const fb = document.getElementById('math-feedback');
+      if (fb) fb.textContent = `¡Responde lo más rápido posible para multiplicar tu combo!`;
+
+      generateMathProblem();
+      updateMathUI();
+      startMathTimerLoop();
+    }
+
+    function startMathTimerLoop() {
+      if (mathInterval) clearInterval(mathInterval);
+      mathInterval = setInterval(() => {
+        if (!mathRunning || mathPaused) return;
+        if (mathFreezeLeft > 0) {
+          mathFreezeLeft -= 1;
+          const boostStatus = document.getElementById('math-boost-status');
+          if (boostStatus) {
+            boostStatus.textContent = mathFreezeLeft > 0
+              ? `¡Tiempo congelado! (${mathFreezeLeft}s restantes de escudo)`
+              : `Escudo de tiempo finalizado. ¡Sigue sumando puntos!`;
+          }
+        } else {
+          mathTimeLeft -= 1;
+        }
+        updateMathUI();
+        if (mathTimeLeft <= 0) {
+          endMathGame();
+        }
+      }, 1000);
+    }
+
+    function answerMath(idx) {
+      if (!mathRunning || mathPaused) return;
+      const chosen = mathCurrentOptions[idx];
+      const optBtns = document.querySelectorAll('#math-options .option-btn');
+      const fb = document.getElementById('math-feedback');
+
+      optBtns.forEach((b) => { b.disabled = true; });
+      if (chosen === mathCurrentAnswer) {
+        if (optBtns[idx]) optBtns[idx].classList.add('correct');
+        const pts = 15 * mathCombo;
+        mathScore += pts;
+        mathCombo = Math.min(4, mathCombo + 1);
+        playTone(659.25, 110, 'sine');
+        recordStreakHit(true);
+        if (mathScore > appState.mathBestScore) appState.mathBestScore = mathScore;
+        if (mathScore >= 150) appState.achievements.math150 = true;
+        addGlobalPoints(pts, 'math');
+        if (fb) fb.textContent = `¡Correcto! +${pts} puntos (Combo ×${mathCombo})`;
+      } else {
+        if (optBtns[idx]) optBtns[idx].classList.add('wrong');
+        mathCurrentOptions.forEach((val, i) => {
+          if (val === mathCurrentAnswer && optBtns[i]) optBtns[i].classList.add('correct');
+        });
+        mathCombo = 1;
+        playTone(196, 220, 'sawtooth');
+        recordStreakHit(false);
+        savePersistedState();
+        if (fb) fb.textContent = `Incorrecto. La respuesta era ${mathCurrentAnswer}. Combo reiniciado.`;
+      }
+      updateMathUI();
+      setTimeout(() => {
+        if (mathRunning && !mathPaused) generateMathProblem();
+      }, 420);
+    }
+
+    function endMathGame() {
+      mathRunning = false;
+      if (mathInterval) clearInterval(mathInterval);
+      const optBtns = document.querySelectorAll('#math-options .option-btn');
+      optBtns.forEach((b) => { b.disabled = true; });
+      const freezeBtn = document.getElementById('btn-math-freeze');
+      if (freezeBtn) freezeBtn.disabled = true;
+      const finalEl = document.getElementById('math-final-score');
+      if (finalEl) finalEl.textContent = String(mathScore);
+      const banner = document.getElementById('math-end-banner');
+      if (banner) banner.classList.remove('hidden');
+      if (mathScore >= 100) {
+        appState.gamesWon += 1;
+        updateDashboardUI();
+        savePersistedState();
+      }
+      playTone(293.66, 260, 'triangle');
+    }
+
+    // =========================================================================
+    // 4. MINIJUEGO 3: MEMORIA DE PAREJAS
+    // =========================================================================
+    let memPairCount = 6;
+    let memDeck = [];
+    let memFlipped = [];
+    let memMatchedIds = new Set();
+    let memMoves = 0;
+    let memSeconds = 0;
+    let memTimerInterval = null;
+    let memLocked = false;
+    let memPaused = false;
+    let memFreezeSeconds = 0;
+
+    function setMemorySize(pairs) {
+      memPairCount = pairs;
+      const p6 = document.getElementById('diff-6');
+      const p8 = document.getElementById('diff-8');
+      if (p6) p6.setAttribute('aria-pressed', String(pairs === 6));
+      if (p8) p8.setAttribute('aria-pressed', String(pairs === 8));
+      initMemoryGame();
+    }
+
+    function initMemoryGame() {
+      if (memTimerInterval) clearInterval(memTimerInterval);
+      memFlipped = [];
+      memMatchedIds = new Set();
+      memMoves = 0;
+      memSeconds = 0;
+      memLocked = false;
+      memPaused = false;
+      memFreezeSeconds = 0;
+
+      const winBanner = document.getElementById('mem-win-banner');
+      if (winBanner) winBanner.classList.add('hidden');
+      const revBtn = document.getElementById('btn-mem-reveal');
+      const frzBtn = document.getElementById('btn-mem-freeze');
+      if (revBtn) revBtn.disabled = false;
+      if (frzBtn) frzBtn.disabled = false;
+
+      const chosenIcons = MEM_ICONS.slice(0, memPairCount);
+      memDeck = [...chosenIcons, ...chosenIcons]
+        .map((item, idx) => ({ ...item, uid: idx }))
+        .sort(() => Math.random() - 0.5);
+
+      renderMemoryGrid();
+      updateMemoryUI();
+
+      memTimerInterval = setInterval(() => {
+        if (memPaused || memMatchedIds.size === memPairCount) return;
+        if (memFreezeSeconds > 0) {
+          memFreezeSeconds -= 1;
+        } else {
+          memSeconds += 1;
+        }
+        updateMemoryUI();
+      }, 1000);
+    }
+
+    function renderMemoryGrid() {
+      const grid = document.getElementById('mem-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      memDeck.forEach((card, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mem-card';
+        btn.id = `mem-card-${idx}`;
+        btn.setAttribute('aria-label', `Carta ${idx + 1}`);
+        btn.onclick = function() { flipMemoryCard(idx); };
+        btn.innerHTML = `
+          <span class="mem-card-back-mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </span>
+          <span class="mem-card-front">
+            ${card.svg}
+            <span style="font-size: 0.75rem; font-weight: 700;">${card.label}</span>
+          </span>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateMemoryUI() {
+      const pairsEl = document.getElementById('mem-pairs');
+      const movesEl = document.getElementById('mem-moves');
+      const timerEl = document.getElementById('mem-timer');
+      if (pairsEl) pairsEl.textContent = `${memMatchedIds.size} / ${memPairCount}`;
+      if (movesEl) movesEl.textContent = String(memMoves);
+      if (timerEl) {
+        timerEl.textContent = memFreezeSeconds > 0 ? `${memSeconds}s (Congelado)` : `${memSeconds}s`;
+      }
+    }
+
+    function flipMemoryCard(idx) {
+      if (memLocked || memPaused) return;
+      const card = memDeck[idx];
+      if (!card || memMatchedIds.has(card.id)) return;
+      if (memFlipped.includes(idx)) return;
+
+      const el = document.getElementById(`mem-card-${idx}`);
+      if (el) {
+        el.classList.add('revealed');
+        el.setAttribute('aria-label', `Carta ${card.label}`);
+      }
+      playTone(440 + idx * 18, 90, 'sine');
+      memFlipped.push(idx);
+
+      if (memFlipped.length === 2) {
+        memMoves += 1;
+        memLocked = true;
+        const [i1, i2] = memFlipped;
+        const c1 = memDeck[i1];
+        const c2 = memDeck[i2];
+
+        if (c1.id === c2.id) {
+          memMatchedIds.add(c1.id);
+          const el1 = document.getElementById(`mem-card-${i1}`);
+          const el2 = document.getElementById(`mem-card-${i2}`);
+          if (el1) el1.classList.add('matched');
+          if (el2) el2.classList.add('matched');
+          memFlipped = [];
+          memLocked = false;
+          playTone(659.25, 140, 'triangle');
+          recordStreakHit(true);
+          addGlobalPoints(25, 'mem');
+          updateMemoryUI();
+
+          if (memMatchedIds.size === memPairCount) {
+            handleMemoryWin();
+          }
+        } else {
+          recordStreakHit(false);
+          updateMemoryUI();
+          setTimeout(() => {
+            const el1 = document.getElementById(`mem-card-${i1}`);
+            const el2 = document.getElementById(`mem-card-${i2}`);
+            if (el1) {
+              el1.classList.remove('revealed');
+              el1.setAttribute('aria-label', `Carta ${i1 + 1}`);
+            }
+            if (el2) {
+              el2.classList.remove('revealed');
+              el2.setAttribute('aria-label', `Carta ${i2 + 1}`);
+            }
+            memFlipped = [];
+            memLocked = false;
+          }, 720);
+        }
+      }
+    }
+
+    function handleMemoryWin() {
+      if (memTimerInterval) clearInterval(memTimerInterval);
+      const revBtn = document.getElementById('btn-mem-reveal');
+      const frzBtn = document.getElementById('btn-mem-freeze');
+      if (revBtn) revBtn.disabled = true;
+      if (frzBtn) frzBtn.disabled = true;
+      const bonus = Math.max(30, 140 - memMoves * 5);
+      appState.gamesWon += 1;
+      appState.achievements.memwin = true;
+      if (appState.memBestMoves === null || memMoves < appState.memBestMoves) {
+        appState.memBestMoves = memMoves;
+      }
+      addGlobalPoints(bonus, 'mem');
+      const winMoves = document.getElementById('mem-win-moves');
+      const winPts = document.getElementById('mem-win-pts');
+      const winBanner = document.getElementById('mem-win-banner');
+      if (winMoves) winMoves.textContent = String(memMoves);
+      if (winPts) winPts.textContent = String(bonus + memPairCount * 25);
+      if (winBanner) winBanner.classList.remove('hidden');
+      playTone(783.99, 260, 'triangle');
+    }
+
+    function triggerMemoryRevealBoost() {
+      memLocked = true;
+      const revBtn = document.getElementById('btn-mem-reveal');
+      if (revBtn) revBtn.disabled = true;
+      memDeck.forEach((card, idx) => {
+        if (!memMatchedIds.has(card.id)) {
+          const el = document.getElementById(`mem-card-${idx}`);
+          if (el) el.classList.add('peeked');
+        }
+      });
+      setTimeout(() => {
+        memDeck.forEach((card, idx) => {
+          const el = document.getElementById(`mem-card-${idx}`);
+          if (el) el.classList.remove('peeked');
+        });
+        memLocked = false;
+        if (revBtn && memMatchedIds.size < memPairCount) revBtn.disabled = false;
+      }, 3000);
+    }
+
+    // =========================================================================
+    // 5. REWARDED VIDEO AD SIMULATOR (AdMob Rewarded UX)
+    // =========================================================================
+    let pendingAdType = null;
+    let adTimer = null;
+    let adSecondsElapsed = 0;
+    let adTotalSeconds = 5;
+    let adCompleted = false;
+
+    const AD_REWARD_COPY = {
+      seq_revive: {
+        title: `Video Patrocinado: Mente Activa`,
+        desc: `Recompensa: Revivir en el Nivel actual sin perder puntos`
+      },
+      seq_replay: {
+        title: `Video Patrocinado: Potenciador Visual`,
+        desc: `Recompensa: Repetir la secuencia actual una vez más`
+      },
+      math_freeze: {
+        title: `Video Patrocinado: Escudo Temporal`,
+        desc: `Recompensa: Congelar el reloj durante 10 segundos`
+      },
+      math_revive: {
+        title: `Video Patrocinado: Segunda Oportunidad`,
+        desc: `Recompensa: Revivir con +15s extra y mantener tus puntos`
+      },
+      mem_reveal: {
+        title: `Video Patrocinado: Visión Instantánea`,
+        desc: `Recompensa: Revelar todas las cartas durante 3 segundos`
+      },
+      mem_freeze: {
+        title: `Video Patrocinado: Pausa de Reloj`,
+        desc: `Recompensa: Congelar el cronómetro por 12 segundos`
+      }
+    };
+
+    function requestAdReward(rewardType) {
+      pendingAdType = rewardType;
+      adCompleted = false;
+      adSecondsElapsed = 0;
+      adTotalSeconds = appState.adDurationSec || 5;
+
+      // Pause active game clocks while ad is playing
+      mathPaused = true;
+      memPaused = true;
+
+      const copy = AD_REWARD_COPY[rewardType] || { title: `Anuncio Recompensado`, desc: `Recompensa activa` };
+      const overlay = document.getElementById('ad-overlay');
+      const titleEl = document.getElementById('ad-title');
+      const descEl = document.getElementById('ad-reward-desc');
+      const warnEl = document.getElementById('ad-warning-msg');
+      const abortBtn = document.getElementById('btn-ad-abort');
+      const claimBtn = document.getElementById('btn-ad-claim');
+      const progBar = document.getElementById('ad-progress-bar');
+      const countText = document.getElementById('ad-countdown-text');
+      const ringEl = document.getElementById('ad-ring');
+
+      if (titleEl) titleEl.textContent = copy.title;
+      if (descEl) descEl.textContent = copy.desc;
+      if (warnEl) warnEl.textContent = ``;
+      if (abortBtn) abortBtn.classList.add('hidden');
+      if (claimBtn) {
+        claimBtn.disabled = true;
+        claimBtn.textContent = `Esperando anuncio…`;
+      }
+      if (progBar) progBar.style.width = `0%`;
+      if (countText) countText.textContent = `Recompensa disponible en ${adTotalSeconds}s`;
+      if (overlay) overlay.classList.remove('hidden');
+
+      if (adTimer) clearInterval(adTimer);
+      adTimer = setInterval(() => {
+        adSecondsElapsed += 1;
+        const pct = Math.min(100, Math.round((adSecondsElapsed / adTotalSeconds) * 100));
+        if (progBar) progBar.style.width = `${pct}%`;
+        if (ringEl) ringEl.classList.toggle('pulse');
+
+        const rem = Math.max(0, adTotalSeconds - adSecondsElapsed);
+        if (rem > 0) {
+          if (countText) countText.textContent = `Recompensa disponible en ${rem}s`;
+        } else {
+          clearInterval(adTimer);
+          adCompleted = true;
+          if (countText) countText.textContent = `¡Video completado! Ya puedes reclamar tu recompensa.`;
+          if (warnEl) warnEl.textContent = ``;
+          if (abortBtn) abortBtn.classList.add('hidden');
+          if (claimBtn) {
+            claimBtn.disabled = false;
+            claimBtn.textContent = `¡Reclamar Recompensa!`;
+          }
+          playTone(587.33, 140, 'sine');
+        }
+      }, 1000);
+    }
+
+    function attemptCloseAd() {
+      if (adCompleted) {
+        claimAdReward();
+        return;
+      }
+      const warnEl = document.getElementById('ad-warning-msg');
+      const abortBtn = document.getElementById('btn-ad-abort');
+      if (warnEl) warnEl.textContent = `Si sales antes de terminar el anuncio, perderás la recompensa.`;
+      if (abortBtn) abortBtn.classList.remove('hidden');
+    }
+
+    function forceCloseAd() {
+      if (adTimer) clearInterval(adTimer);
+      const overlay = document.getElementById('ad-overlay');
+      if (overlay) overlay.classList.add('hidden');
+      pendingAdType = null;
+      mathPaused = false;
+      memPaused = false;
+    }
+
+    function claimAdReward() {
+      if (!adCompleted || !pendingAdType) return;
+      if (adTimer) clearInterval(adTimer);
+      const overlay = document.getElementById('ad-overlay');
+      if (overlay) overlay.classList.add('hidden');
+
+      appState.adsWatched += 1;
+      appState.achievements.ad = true;
+      updateDashboardUI();
+      savePersistedState();
+
+      const reward = pendingAdType;
+      pendingAdType = null;
+      mathPaused = false;
+      memPaused = false;
+
+      if (reward === 'seq_revive') {
+        const failBanner = document.getElementById('seq-fail-banner');
+        if (failBanner) failBanner.classList.add('hidden');
+        seqPlaying = true;
+        nextSequenceRound(false);
+      } else if (reward === 'seq_replay') {
+        seqAcceptingInput = false;
+        setPadsDisabled(true);
+        updateSeqUI(`Repitiendo patrón por recompensa…`);
+        playSequencePattern();
+      } else if (reward === 'math_freeze') {
+        mathFreezeLeft += 10;
+        const boostStatus = document.getElementById('math-boost-status');
+        if (boostStatus) boostStatus.textContent = `¡Reloj congelado por ${mathFreezeLeft}s!`;
+        updateMathUI();
+      } else if (reward === 'math_revive') {
+        const banner = document.getElementById('math-end-banner');
+        if (banner) banner.classList.add('hidden');
+        mathTimeLeft = 15;
+        mathRunning = true;
+        const freezeBtn = document.getElementById('btn-math-freeze');
+        if (freezeBtn) freezeBtn.disabled = false;
+        generateMathProblem();
+        updateMathUI();
+        startMathTimerLoop();
+      } else if (reward === 'mem_reveal') {
+        triggerMemoryRevealBoost();
+      } else if (reward === 'mem_freeze') {
+        memFreezeSeconds += 12;
+        updateMemoryUI();
+      }
+    }
+
+    // =========================================================================
+    // 6. INITIALIZATION & KEYBOARD SHORTCUTS
+    // =========================================================================
+    document.addEventListener('keydown', (e) => {
+      const overlay = document.getElementById('ad-overlay');
+      if (overlay && !overlay.classList.contains('hidden')) {
+        if (e.key === 'Escape') attemptCloseAd();
+        return;
+      }
+      if (activeGame === 'math' && mathRunning && !mathPaused) {
+        if (['1', '2', '3', '4'].includes(e.key)) {
+          const idx = Number(e.key) - 1;
+          const btns = document.querySelectorAll('#math-options .option-btn');
+          if (btns[idx] && !btns[idx].disabled) answerMath(idx);
+        }
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadPersistedState();
+      initMemoryGame();
+      updateMathUI();
+      updateSeqUI(`Pulsa Iniciar Secuencia para comenzar el entrenamiento.`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>
