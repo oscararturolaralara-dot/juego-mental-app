@@ -24,25 +24,38 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install & Configure Capacitor
+      - name: Ensure WWW Directory Exists
+        run: |
+          mkdir -p www
+          if [ ! -f www/index.html ]; then
+            echo "<html><body><h1>Juego Mental</h1></body></html>" > www/index.html
+          fi
+
+      - name: Create Capacitor Config
+        run: |
+          echo '{"appId": "com.juegomental.app", "appName": "Juego Mental", "webDir": "www"}' > capacitor.config.json
+
+      - name: Install Dependencies
         run: |
           npm init -y
-          npm install @capacitor/core@5.7.0 @capacitor/cli@5.7.0 @capacitor/android@5.7.0
-          
-          cat << 'EOF' > capacitor.config.json
-          {
-            "appId": "com.juegomental.app",
-            "appName": "Juego Mental",
-            "webDir": "www",
-            "bundledWebRuntime": false
-          }
-          EOF
+          npm install @capacitor/core @capacitor/cli @capacitor/android --save
 
+      - name: Add Android Platform
+        env:
+          CAPACITOR_TELEMETRY_DISABLED: 1
+          CI: true
+        run: |
           rm -rf android
           npx cap add android
-          npx cap copy android
 
-      - name: Build App Bundle (.aab)
+      - name: Sync Capacitor
+        env:
+          CAPACITOR_TELEMETRY_DISABLED: 1
+          CI: true
+        run: |
+          npx cap sync android
+
+      - name: Build Release Bundle (.aab)
         run: |
           cd android
           chmod +x gradlew
