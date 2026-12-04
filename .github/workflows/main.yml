@@ -9,35 +9,36 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - name: Checkout code
+        uses: actions/checkout@v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 20
 
-      - name: Setup Java
-        uses: actions/setup-java@v3
+      - name: Setup Java JDK
+        uses: actions/setup-java@v4
         with:
-          distribution: 'zulu'
+          distribution: 'temurin'
           java-version: '17'
 
-      - name: Install Capacitor & Android
+      - name: Install Capacitor and Build Android
         run: |
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core@5 @capacitor/cli@5 @capacitor/android@5
           npx cap init "Juego Mental" "com.juegomental.app" --web-dir www
           npx cap add android
-          npx cap copy
+          npx cap copy android
 
-      - name: Build App Bundle (.aab)
+      - name: Build Release Bundle (.aab)
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew bundleRelease
+          ./gradlew bundle
 
-      - name: Upload .aab File
-        uses: actions/upload-artifact@v3
+      - name: Upload .aab Artifact
+        uses: actions/upload-artifact@v4
         with:
           name: juego-mental-aab
-          path: android/app/build/outputs/bundle/release/app-release.aab
+          path: android/app/build/outputs/bundle/**/*.aab
