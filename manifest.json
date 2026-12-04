@@ -1,0 +1,9 @@
+{
+  "name": "Juegos Mentales",
+  "short_name": "Juegos Mentales",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "description": "Juegos de entrenamiento mental y agilidad cognitiva."
+}
