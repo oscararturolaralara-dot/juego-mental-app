@@ -23,26 +23,20 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install & Configure Capacitor
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Clean, Install & Build Android
         run: |
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-
-          if [ ! -f capacitor.config.json ] && [ ! -f capacitor.config.ts ]; then
-            npx cap init "Juego Mental" "com.juegomental.app" --web-dir www
-          fi
-
-          if [ ! -d android ]; then
-            npx cap add android
-          fi
-
-          npx cap sync android
-
-      - name: Build Android App Bundle (.aab)
-        run: |
+          rm -rf android capacitor.config.*
+          npx cap init "Juego Mental" "com.juegomental.app" --web-dir www
+          npx cap add android
+          npx cap copy android
           cd android
           chmod +x gradlew
-          ./gradlew bundle
+          ./gradlew bundleRelease || ./gradlew bundle
 
       - name: Upload .aab Artifact
         uses: actions/upload-artifact@v4
